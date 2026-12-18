@@ -13,7 +13,7 @@ REM - LSB_JOBID
 REM
 REM This is done using the "-genvlist" option to MPIEXEC.
 
-REM Copyright 2006-2023 The MathWorks, Inc.
+REM Copyright 2006-2026 The MathWorks, Inc.
 
 @echo off
 SETLOCAL ENABLEEXTENSIONS ENABLEDELAYEDEXPANSION
@@ -37,7 +37,7 @@ REM We need to count how many different hosts are in LSB_MCPU_HOSTS
 set HOST_COUNT=0
 call :countHosts %LSB_MCPU_HOSTS%
 
-set MPIEXEC_OPTS=-noprompt -l -exitcodes
+set MPIEXEC_OPTS=-l -exitcodes
 if "%PARALLEL_SERVER_DELEGATE%" == "true" (
   set MPIEXEC_OPTS=!MPIEXEC_OPTS! -delegate
 )
