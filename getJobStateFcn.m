@@ -110,15 +110,13 @@ end
 function state = iExtractJobState(bjobsOut, numJobs)
 % Function to extract the job state from the output of bjobs
 
-% How many PEND, PSUSP, USUSP, SSUSP, WAIT
-numPending = numel(regexp(bjobsOut, 'PEND|PSUSP|USUSP|SSUSP|WAIT'));
-% How many RUN strings - UNKWN started running and then comms was lost
-% with the sbatchd process.
-numRunning = numel(regexp(bjobsOut, 'RUN|UNKWN'));
-% How many EXIT, ZOMBI strings
-numFailed = numel(regexp(bjobsOut, 'EXIT|ZOMBI'));
-% How many DONE
+numPending  = numel(regexp(bjobsOut, 'PEND|PSUSP|USUSP|SSUSP|WAIT'));
+numRunning  = numel(regexp(bjobsOut, 'RUN|UNKWN'));
+numFailed   = numel(regexp(bjobsOut, 'EXIT|ZOMBI'));
 numFinished = numel(regexp(bjobsOut, 'DONE'));
+
+dctSchedulerMessage(6, '%s: Number of jobs in each state: pending %d, running %d, failed %d, finished %d.', ...
+    mfilename, numPending, numRunning, numFailed, numFinished);
 
 % If the number of finished jobs is the same as the number of jobs that we
 % asked about then the entire job has finished.
@@ -132,12 +130,14 @@ if numRunning > 0
     state = 'running';
     return
 end
+
 % We know numRunning == 0 so if there are some still pending then the
 % job must be queued again, even if there are some finished
 if numPending > 0
     state = 'queued';
     return
 end
+
 % Deal with any tasks that have failed
 if numFailed > 0
     % Set this job to be failed
